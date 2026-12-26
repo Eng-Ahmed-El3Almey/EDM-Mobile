@@ -465,8 +465,8 @@ class _QuickDownloadScreenState extends State<QuickDownloadScreen> {
                         icon: _isSubmitting
                             ? Icons.hourglass_top_rounded
                             : Icons.play_arrow_rounded,
-                        height: 54,
-                        borderRadius: 27,
+                        height: 48,
+                        borderRadius: 14,
                         enabled: !_isSubmitting,
                         onPressed: _startDownload,
                       ),
