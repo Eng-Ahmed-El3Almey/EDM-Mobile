@@ -13,7 +13,9 @@ class SettingsScreen extends StatelessWidget {
     final provider = context.watch<DownloadProvider>();
     final s = provider.settings;
 
-    return SafeArea(
+    return Container(
+      decoration: context.scaffoldGradient,
+      child: SafeArea(
       child: Column(
         children: [
           // Header
@@ -207,6 +209,7 @@ class SettingsScreen extends StatelessWidget {
             ),
           ),
         ],
+      ),
       ),
     );
   }
