@@ -6,7 +6,6 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/media_thumbnail.dart';
 import 'now_playing_screen.dart';
-import 'quick_download_screen.dart';
 
 class DownloadsScreen extends StatefulWidget {
   const DownloadsScreen({super.key});
@@ -97,17 +96,10 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
                       provider.resumeAll();
                     } else if (value == 'clear_completed') {
                       provider.clearCompleted();
-                    } else if (value == 'new') {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute<void>(
-                          builder: (_) => const QuickDownloadScreen(),
-                        ),
-                      );
+                    }
                     }
                   },
                   itemBuilder: (_) => const [
-                    PopupMenuItem(value: 'new', child: Text('New Download')),
                     PopupMenuItem(value: 'pause_all', child: Text('Pause All')),
                     PopupMenuItem(value: 'resume_all', child: Text('Resume All')),
                     PopupMenuItem(
@@ -142,6 +134,14 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
                 ],
               ),
             ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+            child: Row(children: [
+              Expanded(child: OutlinedButton(onPressed: provider.pauseAll, child: const Text('Pause all'))),
+              const SizedBox(width: 10),
+              Expanded(child: FilledButton(onPressed: provider.resumeAll, child: const Text('Resume all'))),
+            ]),
           ),
           const SizedBox(height: 8),
 
