@@ -15,7 +15,7 @@ class MainShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<DownloadProvider>();
-    final index = provider.currentTabIndex.clamp(0, 3);
+    final index = provider.currentTabIndex.clamp(0, 3).toInt();
     return Scaffold(
       body: Container(
         decoration: context.scaffoldGradient,
