@@ -132,9 +132,9 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
             child: Row(children: [
-              Expanded(child: OutlinedButton(onPressed: provider.pauseAll, child: const Text('Pause all'))),
+              Expanded(child: SizedBox(height: 42, child: OutlinedButton(onPressed: provider.pauseAll, child: const Text('Pause all')))),
               const SizedBox(width: 10),
-              Expanded(child: FilledButton(onPressed: provider.resumeAll, child: const Text('Resume all'))),
+              Expanded(child: SizedBox(height: 42, child: FilledButton(onPressed: provider.resumeAll, child: const Text('Resume all')))),
             ]),
           ),
           const SizedBox(height: 8),
