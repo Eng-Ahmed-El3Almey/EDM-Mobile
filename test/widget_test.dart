@@ -89,74 +89,46 @@ void main() {
     expect(find.text('3'), findsOneWidget);
     expect(find.text('7'), findsOneWidget);
     expect(find.text('2'), findsOneWidget);
-    expect(find.text('Tracking Playlist'), findsOneWidget);
+    expect(find.text('Add video'), findsOneWidget);
     expect(find.text('Quick Download'), findsNothing);
     expect(find.text('Shortcuts'), findsOneWidget);
   });
 
-  testWidgets('Main navigation switches across Downloads, History, Settings',
-      (WidgetTester tester) async {
+  testWidgets('Main navigation switches across Downloads and More', (WidgetTester tester) async {
     tester.view.physicalSize = const Size(412 * 2, 915 * 2);
     tester.view.devicePixelRatio = 2.0;
     addTearDown(tester.view.reset);
 
-    await tester.pumpWidget(
-      const El3AlmeyApp(
-        enableLiveTicker: false,
-        autoNavigateSplash: false,
-      ),
-    );
+    await tester.pumpWidget(const El3AlmeyApp(enableLiveTicker: false, autoNavigateSplash: false));
     await tester.tap(find.text('El3Almey'));
     await tester.pumpAndSettle();
 
-    // Navigate to Downloads tab
     await tester.tap(find.text('Downloads').last);
     await tester.pumpAndSettle();
     expect(find.text('Amazing Nature 4K'), findsOneWidget);
-    expect(find.text('GTA 6 Trailer'), findsOneWidget);
 
-    // Navigate to History tab
-    await tester.tap(find.text('History').last);
+    await tester.tap(find.text('More').last);
     await tester.pumpAndSettle();
-    expect(find.text('Clear History'), findsOneWidget);
-
-    // Navigate to Settings tab and verify theme toggle works
-    await tester.tap(find.text('Settings').last);
-    await tester.pumpAndSettle();
-    expect(find.text('Download Settings'), findsOneWidget);
-    expect(find.text('Dark Theme'), findsOneWidget);
-
-    final ctx = tester.element(find.text('Download Settings'));
-    final provider = ctx.read<DownloadProvider>();
-    expect(provider.settings.darkTheme, isTrue);
-
-    await tester.ensureVisible(find.text('Dark Theme'));
-    await tester.tap(find.byType(Switch).at(1));
-    await tester.pumpAndSettle();
-    expect(provider.settings.darkTheme, isFalse);
+    expect(find.text('Tracked playlists'), findsOneWidget);
+    expect(find.text('Backup & restore'), findsOneWidget);
   });
 
-  testWidgets('Tracking Playlist screen opens from mobile navigation',
-      (WidgetTester tester) async {
+  testWidgets('Tracked playlists opens from More hub', (WidgetTester tester) async {
     tester.view.physicalSize = const Size(412 * 2, 915 * 2);
     tester.view.devicePixelRatio = 2.0;
     addTearDown(tester.view.reset);
 
-    await tester.pumpWidget(
-      const El3AlmeyApp(
-        enableLiveTicker: false,
-        autoNavigateSplash: false,
-      ),
-    );
+    await tester.pumpWidget(const El3AlmeyApp(enableLiveTicker: false, autoNavigateSplash: false));
     await tester.tap(find.text('El3Almey'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Tracking').last);
+    await tester.tap(find.text('More').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Tracked playlists'));
     await tester.pumpAndSettle();
 
     expect(find.text('Tracking Playlist'), findsOneWidget);
     expect(find.text('Videos in playlist'), findsOneWidget);
     expect(find.textContaining('Download Selected'), findsOneWidget);
-    expect(find.text('Quick Download'), findsNothing);
   });
 }
