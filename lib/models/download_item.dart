@@ -2,7 +2,7 @@ enum MediaType { video, audio }
 
 enum DownloadStatus { queued, downloading, paused, completed, failed }
 
-enum DownloadFilter { all, active, completed, failed }
+enum DownloadFilter { all, active, paused, completed, failed }
 
 class DownloadItem {
   DownloadItem({
