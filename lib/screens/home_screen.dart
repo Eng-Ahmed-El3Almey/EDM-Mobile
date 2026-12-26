@@ -8,8 +8,6 @@ import '../widgets/brand_logo.dart';
 import '../widgets/gradient_button.dart';
 import '../widgets/speed_sparkline.dart';
 import '../widgets/status_stat_card.dart';
-import 'playlists_screen.dart';
-import 'quick_download_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key, this.onOpenMenu});
@@ -303,20 +301,13 @@ class HomeScreen extends StatelessWidget {
             ),
             const SizedBox(height: 18),
 
-            // Quick Download Primary CTA
+            // Tracking Playlist Primary CTA
             GradientButton(
-              label: 'Quick Download',
-              icon: Icons.bolt_rounded,
+              label: 'Tracking Playlist',
+              icon: Icons.playlist_add_rounded,
               height: 52,
               borderRadius: 26,
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute<void>(
-                    builder: (_) => const QuickDownloadScreen(),
-                  ),
-                );
-              },
+              onPressed: () => provider.setTab(2),
             ),
             const SizedBox(height: 22),
 
@@ -342,27 +333,20 @@ class HomeScreen extends StatelessWidget {
                 _shortcutItem(
                   context,
                   icon: Icons.playlist_play_rounded,
-                  label: 'Playlists',
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute<void>(
-                        builder: (_) => const PlaylistsScreen(),
-                      ),
-                    );
-                  },
+                  label: 'Tracking',
+                  onTap: () => provider.setTab(2),
                 ),
                 _shortcutItem(
                   context,
                   icon: Icons.history_rounded,
                   label: 'History',
-                  onTap: () => provider.setTab(2),
+                  onTap: () => provider.setTab(3),
                 ),
                 _shortcutItem(
                   context,
                   icon: Icons.settings_rounded,
                   label: 'Settings',
-                  onTap: () => provider.setTab(3),
+                  onTap: () => provider.setTab(4),
                 ),
               ],
             ),
