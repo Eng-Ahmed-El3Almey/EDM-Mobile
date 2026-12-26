@@ -97,7 +97,6 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
                     } else if (value == 'clear_completed') {
                       provider.clearCompleted();
                     }
-                    }
                   },
                   itemBuilder: (_) => const [
                     PopupMenuItem(value: 'pause_all', child: Text('Pause All')),
