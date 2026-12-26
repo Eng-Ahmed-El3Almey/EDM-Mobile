@@ -20,13 +20,13 @@ class AppBottomNav extends StatelessWidget {
       decoration: BoxDecoration(color: context.navBg, border: Border(top: BorderSide(color: context.borderCol, width: 0.8))),
       child: SafeArea(
         top: false,
-        child: SizedBox(height: 72, child: Row(children: [
+        child: SizedBox(height: 68, child: Row(children: [
           Expanded(child: _item(context, items[0])),
           Expanded(child: _item(context, items[1])),
           Expanded(child: InkWell(
             onTap: onAdd,
             child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-              Container(width: 58, height: 58, decoration: BoxDecoration(color: AppColors.primary, shape: BoxShape.circle, boxShadow: [BoxShadow(color: AppColors.primary.withValues(alpha: 0.28), blurRadius: 16, offset: const Offset(0, 5))]), child: const Icon(Icons.add_rounded, color: Colors.white, size: 34)),
+              Container(width: 48, height: 48, decoration: BoxDecoration(color: AppColors.primary, shape: BoxShape.circle, boxShadow: [BoxShadow(color: AppColors.primary.withValues(alpha: 0.28), blurRadius: 16, offset: const Offset(0, 5))]), child: const Icon(Icons.add_rounded, color: Colors.white, size: 29)),
               const SizedBox(height: 2),
               Text('Add', style: TextStyle(color: AppColors.primaryBright, fontSize: 10.5, fontWeight: FontWeight.w600)),
             ]),
