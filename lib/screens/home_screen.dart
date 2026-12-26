@@ -306,8 +306,8 @@ class HomeScreen extends StatelessWidget {
             GradientButton(
               label: 'Add video',
               icon: Icons.add_rounded,
-              height: 52,
-              borderRadius: 26,
+              height: 46,
+              borderRadius: 14,
               onPressed: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const QuickDownloadScreen())),
             ),
             const SizedBox(height: 22),
