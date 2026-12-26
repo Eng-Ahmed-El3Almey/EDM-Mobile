@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import '../models/download_item.dart';
 import '../models/playlist_model.dart';
 import '../providers/download_provider.dart';
 import '../theme/app_colors.dart';
