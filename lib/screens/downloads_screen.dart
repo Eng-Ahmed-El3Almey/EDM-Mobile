@@ -122,12 +122,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
                   const SizedBox(width: 8),
                   _filterChip(context, provider, DownloadFilter.active, 'Active'),
                   const SizedBox(width: 8),
-                  _filterChip(
-                    context,
-                    provider,
-                    DownloadFilter.completed,
-                    'Completed',
-                  ),
+                  _filterChip(context, provider, DownloadFilter.paused, 'Paused'),
                   const SizedBox(width: 8),
                   _filterChip(context, provider, DownloadFilter.failed, 'Failed'),
                 ],
