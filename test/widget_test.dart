@@ -89,7 +89,8 @@ void main() {
     expect(find.text('3'), findsOneWidget);
     expect(find.text('7'), findsOneWidget);
     expect(find.text('2'), findsOneWidget);
-    expect(find.text('Quick Download'), findsOneWidget);
+    expect(find.text('Tracking Playlist'), findsOneWidget);
+    expect(find.text('Quick Download'), findsNothing);
     expect(find.text('Shortcuts'), findsOneWidget);
   });
 
@@ -135,7 +136,7 @@ void main() {
     expect(provider.settings.darkTheme, isFalse);
   });
 
-  testWidgets('Quick Download and Playlists screens open cleanly',
+  testWidgets('Tracking Playlist screen opens from mobile navigation',
       (WidgetTester tester) async {
     tester.view.physicalSize = const Size(412 * 2, 915 * 2);
     tester.view.devicePixelRatio = 2.0;
@@ -150,20 +151,12 @@ void main() {
     await tester.tap(find.text('El3Almey'));
     await tester.pumpAndSettle();
 
-    // Open Quick Download
-    await tester.ensureVisible(find.text('Quick Download'));
-    await tester.tap(find.text('Quick Download'));
-    await tester.pumpAndSettle();
-    expect(find.text('Paste video URL here...'), findsOneWidget);
-    expect(find.text('Start Download'), findsOneWidget);
-    await tester.tap(find.byIcon(Icons.arrow_back_rounded));
+    await tester.tap(find.text('Tracking').last);
     await tester.pumpAndSettle();
 
-    // Open Playlists via shortcut
-    await tester.ensureVisible(find.text('Playlists'));
-    await tester.tap(find.text('Playlists'));
-    await tester.pumpAndSettle();
-    expect(find.text('YouTube Playlist'), findsOneWidget);
-    expect(find.text('Download Selected (4)'), findsOneWidget);
+    expect(find.text('Tracking Playlist'), findsOneWidget);
+    expect(find.text('Videos in playlist'), findsOneWidget);
+    expect(find.textContaining('Download Selected'), findsOneWidget);
+    expect(find.text('Quick Download'), findsNothing);
   });
 }
