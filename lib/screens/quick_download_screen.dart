@@ -165,7 +165,7 @@ class _QuickDownloadScreenState extends State<QuickDownloadScreen> {
                     ),
                     Expanded(
                       child: Text(
-                        'Quick Download',
+                        'Add video',
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           color: context.textPrimary,
@@ -214,7 +214,7 @@ class _QuickDownloadScreenState extends State<QuickDownloadScreen> {
                                   fontSize: 14.5,
                                 ),
                                 decoration: InputDecoration(
-                                  hintText: 'Paste video URL here...',
+                                  hintText: 'Paste a video or playlist link',
                                   hintStyle:
                                       TextStyle(color: context.textMuted),
                                   border: InputBorder.none,
@@ -409,7 +409,7 @@ class _QuickDownloadScreenState extends State<QuickDownloadScreen> {
 
                       // Start Download button
                       GradientButton(
-                        label: _isSubmitting ? 'Resolving...' : 'Start Download',
+                        label: _isSubmitting ? 'Resolving...' : 'Download now',
                         icon: _isSubmitting
                             ? Icons.hourglass_top_rounded
                             : Icons.play_arrow_rounded,
