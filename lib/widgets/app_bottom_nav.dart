@@ -12,7 +12,7 @@ class AppBottomNav extends StatelessWidget {
     final items = [
       (icon: Icons.home_outlined, activeIcon: Icons.home_rounded, label: 'Home'),
       (icon: Icons.download_outlined, activeIcon: Icons.download_rounded, label: 'Downloads'),
-      (icon: Icons.playlist_play_outlined, activeIcon: Icons.playlist_play_rounded, label: 'Tracking'),
+      (icon: Icons.playlist_play, activeIcon: Icons.playlist_play_rounded, label: 'Tracking'),
       (icon: Icons.history_rounded, activeIcon: Icons.history_rounded, label: 'History'),
       (icon: Icons.settings_outlined, activeIcon: Icons.settings_rounded, label: 'Settings'),
     ];
