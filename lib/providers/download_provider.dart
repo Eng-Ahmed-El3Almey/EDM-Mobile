@@ -74,7 +74,8 @@ class DownloadProvider extends ChangeNotifier {
     return _downloads.where((item) {
       final matchesFilter = switch (_activeFilter) {
         DownloadFilter.all => true,
-        DownloadFilter.active => item.isActive,
+        DownloadFilter.active => item.status == DownloadStatus.downloading || item.status == DownloadStatus.queued,
+        DownloadFilter.paused => item.status == DownloadStatus.paused,
         DownloadFilter.completed => item.status == DownloadStatus.completed,
         DownloadFilter.failed => item.status == DownloadStatus.failed,
       };
