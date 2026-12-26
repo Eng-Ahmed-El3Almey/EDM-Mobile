@@ -42,7 +42,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
         )
         .toList();
 
-    return SafeArea(
+    return Container(
+      decoration: context.scaffoldGradient,
+      child: SafeArea(
       child: Column(
         children: [
           // Header
@@ -165,13 +167,14 @@ class _HistoryScreenState extends State<HistoryScreen> {
             child: GradientButton(
               label: 'Clear History',
               icon: Icons.delete_outline_rounded,
-              height: 50,
-              borderRadius: 25,
+              height: 44,
+              borderRadius: 14,
               enabled: items.isNotEmpty,
               onPressed: () => _confirmClear(context, provider),
             ),
           ),
         ],
+      ),
       ),
     );
   }
