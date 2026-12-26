@@ -304,8 +304,8 @@ class HomeScreen extends StatelessWidget {
 
             // Tracking Playlist Primary CTA
             GradientButton(
-              label: 'Tracking Playlist',
-              icon: Icons.playlist_add_rounded,
+              label: 'Add video',
+              icon: Icons.add_rounded,
               height: 52,
               borderRadius: 26,
               onPressed: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const QuickDownloadScreen())),
@@ -329,13 +329,13 @@ class HomeScreen extends StatelessWidget {
                   context,
                   icon: Icons.download_rounded,
                   label: 'Downloads',
-                  onTap: () => provider.setTab(3),
+                  onTap: () => provider.setTab(2),
                 ),
                 _shortcutItem(
                   context,
                   icon: Icons.playlist_play_rounded,
                   label: 'Tracking',
-                  onTap: () => provider.setTab(2),
+                  onTap: () => provider.setTab(3),
                 ),
                 _shortcutItem(
                   context,
