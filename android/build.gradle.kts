@@ -17,6 +17,21 @@ subprojects {
 }
 subprojects {
     project.evaluationDependsOn(":app")
+    if (project.name != "app") {
+        tasks.matching {
+            it.name == "extractDebugAnnotations" ||
+                it.name == "extractProfileAnnotations" ||
+                it.name == "extractReleaseAnnotations" ||
+                it.name == "syncDebugLibJars" ||
+                it.name == "syncProfileLibJars" ||
+                it.name == "syncReleaseLibJars" ||
+                it.name == "bundleDebugAar" ||
+                it.name == "bundleProfileAar" ||
+                it.name == "bundleReleaseAar"
+        }.configureEach {
+            enabled = false
+        }
+    }
 }
 
 tasks.register<Delete>("clean") {
