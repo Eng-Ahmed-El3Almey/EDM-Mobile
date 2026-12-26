@@ -353,6 +353,12 @@ class DownloadProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  void removePlaylist(String playlistId) {
+    _playlists.removeWhere((playlist) => playlist.id == playlistId);
+    _persistPlaylists();
+    notifyListeners();
+  }
+
   int queueSelectedFromPlaylist(String playlistId) {
     final pl = _playlists.where((p) => p.id == playlistId).firstOrNull;
     if (pl == null) return 0;
