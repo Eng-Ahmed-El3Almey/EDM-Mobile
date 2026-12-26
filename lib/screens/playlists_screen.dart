@@ -26,7 +26,7 @@ class _PlaylistsScreenState extends State<PlaylistsScreen> {
     }
     final playlist = playlists.isEmpty ? null : playlists[_selectedPlaylistIndex];
 
-    return SafeArea(child: Column(children: [
+    return Container(decoration: context.scaffoldGradient, child: SafeArea(child: Column(children: [
       Padding(
         padding: const EdgeInsets.fromLTRB(18, 16, 14, 12),
         child: Row(children: [
@@ -89,8 +89,8 @@ class _PlaylistsScreenState extends State<PlaylistsScreen> {
           child: GradientButton(
             label: 'Download Selected (${playlist.selectedCount})',
             enabled: playlist.selectedCount > 0,
-            height: 52,
-            borderRadius: 15,
+            height: 46,
+            borderRadius: 14,
             onPressed: () {
               final count = provider.queueSelectedFromPlaylist(playlist.id);
               ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Added $count video(s) to the download queue.')));
@@ -98,7 +98,7 @@ class _PlaylistsScreenState extends State<PlaylistsScreen> {
           ),
         ),
       ],
-    ]));
+    ])));
   }
 
   Widget _playlistHeader(BuildContext context, PlaylistModel playlist, DownloadProvider provider) {
@@ -165,13 +165,13 @@ class _PlaylistsScreenState extends State<PlaylistsScreen> {
     return Center(child: Padding(
       padding: const EdgeInsets.symmetric(horizontal: 32),
       child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-        Container(width: 92, height: 92, decoration: BoxDecoration(color: AppColors.primary.withValues(alpha: 0.14), shape: BoxShape.circle), child: const Icon(Icons.playlist_add_rounded, color: AppColors.primaryBright, size: 48)),
-        const SizedBox(height: 20),
+        Container(width: 76, height: 76, decoration: BoxDecoration(color: AppColors.primary.withValues(alpha: 0.14), shape: BoxShape.circle), child: const Icon(Icons.playlist_add_rounded, color: AppColors.primaryBright, size: 40)),
+        const SizedBox(height: 16),
         Text('No tracked playlists yet', style: TextStyle(color: context.textPrimary, fontSize: 18, fontWeight: FontWeight.w800)),
         const SizedBox(height: 8),
         Text('Add a YouTube playlist to keep it in one place and review its videos here.', textAlign: TextAlign.center, style: TextStyle(color: context.textSecondary, fontSize: 13, height: 1.5)),
         const SizedBox(height: 20),
-        GradientButton(label: 'Track a Playlist', icon: Icons.add_link_rounded, height: 48, borderRadius: 14, onPressed: () => _showAddPlaylistDialog(context, provider)),
+        GradientButton(label: 'Track a Playlist', icon: Icons.add_link_rounded, height: 44, borderRadius: 13, onPressed: () => _showAddPlaylistDialog(context, provider)),
       ]),
     ));
   }
