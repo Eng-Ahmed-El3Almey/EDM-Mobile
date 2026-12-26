@@ -21,7 +21,7 @@ class MainShell extends StatelessWidget {
         decoration: context.scaffoldGradient,
         child: IndexedStack(
           index: index,
-          children: const [HomeScreen(), PlayerLibraryScreen(), DownloadsScreen(), MoreScreen()],
+          children: [HomeScreen(onOpenMenu: () => provider.setTab(3)), const PlayerLibraryScreen(), const DownloadsScreen(), const MoreScreen()],
         ),
       ),
       bottomNavigationBar: AppBottomNav(
