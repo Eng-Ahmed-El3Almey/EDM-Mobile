@@ -119,7 +119,7 @@ class DownloadProvider extends ChangeNotifier {
 
   void openDownloadsWithFilter(DownloadFilter filter) {
     _activeFilter = filter;
-    _currentTabIndex = 1;
+    _currentTabIndex = 2;
     notifyListeners();
   }
 
