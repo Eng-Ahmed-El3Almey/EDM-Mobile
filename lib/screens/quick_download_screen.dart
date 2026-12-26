@@ -26,6 +26,7 @@ class _QuickDownloadScreenState extends State<QuickDownloadScreen> {
   bool _subtitlesEnabled = false;
   bool _embedThumbnail = true;
   bool _isSubmitting = false;
+  ResolvedMediaInfo? _resolvedInfo;
 
   static const _videoFormats = ['MP4', 'MKV', 'WEBM'];
   static const _audioFormats = ['MP3', 'M4A', 'AAC', 'FLAC'];
@@ -82,6 +83,25 @@ class _QuickDownloadScreenState extends State<QuickDownloadScreen> {
       return;
     }
     setState(() => _urlController.text = text);
+  }
+
+  Future<void> _getVideoInfo() async {
+    final raw = _urlController.text.trim();
+    if (raw.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Paste a video or playlist link first.')));
+      return;
+    }
+    setState(() => _isSubmitting = true);
+    try {
+      final info = await context.read<DownloadProvider>().metadataService.resolve(raw);
+      if (!mounted) return;
+      setState(() => _resolvedInfo = info);
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Could not retrieve video details. Check the link and try again.')));
+    } finally {
+      if (mounted) setState(() => _isSubmitting = false);
+    }
   }
 
   Future<void> _startDownload() async {
@@ -234,6 +254,38 @@ class _QuickDownloadScreenState extends State<QuickDownloadScreen> {
                           ],
                         ),
                       ),
+
+                      const SizedBox(height: 10),
+                      SizedBox(
+                        width: double.infinity,
+                        height: 48,
+                        child: FilledButton(
+                          onPressed: _isSubmitting ? null : _getVideoInfo,
+                          style: FilledButton.styleFrom(
+                            backgroundColor: AppColors.primary,
+                            foregroundColor: Colors.white,
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(13)),
+                          ),
+                          child: Text(_isSubmitting ? 'Getting video...' : 'Get video', style: const TextStyle(fontWeight: FontWeight.w700)),
+                        ),
+                      ),
+                      if (_resolvedInfo != null) ...[
+                        const SizedBox(height: 10),
+                        Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(color: context.cardBg, borderRadius: BorderRadius.circular(14), border: Border.all(color: context.borderCol)),
+                          child: Row(children: [
+                            const Icon(Icons.check_circle_rounded, color: AppColors.primaryBright),
+                            const SizedBox(width: 10),
+                            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                              Text(_resolvedInfo!.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: context.textPrimary, fontWeight: FontWeight.w700)),
+                              Text(_resolvedInfo!.channel, style: TextStyle(color: context.textSecondary, fontSize: 12)),
+                            ])),
+                          ]),
+                        ),
+                      ],
+                      const SizedBox(height: 8),
 
                       // Friendly info badge when a YouTube link is pasted
                       if (urlKind == UrlKind.youtubeVideo ||
