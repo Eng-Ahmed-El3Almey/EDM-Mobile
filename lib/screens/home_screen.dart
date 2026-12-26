@@ -8,6 +8,7 @@ import '../widgets/brand_logo.dart';
 import '../widgets/gradient_button.dart';
 import '../widgets/speed_sparkline.dart';
 import '../widgets/status_stat_card.dart';
+import 'quick_download_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key, this.onOpenMenu});
@@ -307,7 +308,7 @@ class HomeScreen extends StatelessWidget {
               icon: Icons.playlist_add_rounded,
               height: 52,
               borderRadius: 26,
-              onPressed: () => provider.setTab(2),
+              onPressed: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const QuickDownloadScreen())),
             ),
             const SizedBox(height: 22),
 
@@ -328,7 +329,7 @@ class HomeScreen extends StatelessWidget {
                   context,
                   icon: Icons.download_rounded,
                   label: 'Downloads',
-                  onTap: () => provider.setTab(1),
+                  onTap: () => provider.setTab(3),
                 ),
                 _shortcutItem(
                   context,
@@ -346,7 +347,7 @@ class HomeScreen extends StatelessWidget {
                   context,
                   icon: Icons.settings_rounded,
                   label: 'Settings',
-                  onTap: () => provider.setTab(4),
+                  onTap: () => provider.setTab(3),
                 ),
               ],
             ),
