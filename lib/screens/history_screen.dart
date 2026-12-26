@@ -51,7 +51,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
             child: Row(
               children: [
                 IconButton(
-                  onPressed: () => provider.setTab(0),
+                  onPressed: () => Navigator.pop(context),
                   icon:
                       Icon(Icons.arrow_back_rounded, color: context.textPrimary),
                 ),
